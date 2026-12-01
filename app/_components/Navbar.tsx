@@ -45,6 +45,17 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    setMobileMenuOpen(false);
+    if (pathname === "/") {
+      // Already on the landing page — scroll to the top and drop any #hash.
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", "/");
+    }
+    // On any other page, Link navigates to the landing page.
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-40 transition-all bg-background/80 backdrop-blur-md duration-300 border-b`}
@@ -52,13 +63,15 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="shrink-0 cursor-pointer">
-            <a
-              href="#"
+          <div className="shrink-0">
+            <Link
+              href="/"
+              onClick={handleLogoClick}
+              aria-label="abubeker.dev home"
               className="text-2xl font-bold font-heading tracking-tight "
             >
               abubeker<span className="text-primary">.dev</span>
-            </a>
+            </Link>
           </div>
 
           {/* Desktop Nav */}
