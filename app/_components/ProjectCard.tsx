@@ -23,13 +23,13 @@ import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
   project: Project;
-  /** Forces the single-column, image-over-content layout (how the card
-   * renders on tablet) instead of switching to a side-by-side layout on
-   * large screens. Used when the card lives in a multi-column grid. */
-  compact?: boolean;
+  /** Smaller card for the homepage grid: shorter image, clamped
+   * description, smaller tool icons, and no role/contribution block or
+   * "Tools & Technologies" label (both are still shown in the dialog). */
+  minimal?: boolean;
 }
 
-const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
+const ProjectCard = ({ project, minimal = false }: ProjectCardProps) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -38,15 +38,12 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className={cn(
-          "grid grid-cols-1 border rounded-xs overflow-hidden bg-background",
-          !compact && "lg:grid-cols-2",
-        )}
+        className="h-full flex flex-col border rounded-xs overflow-hidden bg-background"
       >
         <div
           className={cn(
-            "relative w-full min-h-[280px] max-md:border-b md:border-r",
-            compact && "md:min-h-[220px]",
+            "relative w-full shrink-0 border-b",
+            minimal ? "aspect-video" : "min-h-[280px] md:min-h-[220px]",
           )}
         >
           <Image
@@ -56,33 +53,52 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
             className="object-cover"
           />
         </div>
-        <div className="w-full p-6 flex flex-col justify-center">
+        <div
+          className={cn(
+            "w-full flex-1 flex flex-col",
+            minimal ? "p-4" : "p-6",
+          )}
+        >
           <h3
             className={cn(
-              "text-3xl font-semibold mb-1",
-              compact && "text-2xl",
+              "font-semibold mb-1",
+              minimal ? "text-xl" : "text-2xl",
             )}
           >
             {project.title}
           </h3>
-          <p className="text-sm text-primary font-semibold tracking-wide mb-2">
+          <p
+            className={cn(
+              "text-primary font-semibold tracking-wide mb-2",
+              minimal ? "text-xs" : "text-sm",
+            )}
+          >
             {project.projectSource}
           </p>
-          <p className="text-sm text-muted-foreground mb-4">
+          <p
+            className={cn(
+              "text-sm text-muted-foreground mb-4",
+              minimal && "line-clamp-3",
+            )}
+          >
             {project.description}
           </p>
-          <div className=" border p-3 rounded-xs mb-4 flex items-start gap-3 bg-secondary">
-            <p className="text-sm">
-              <span className="font-semibold">Role & Contribution — </span>
-              {project.contribution}
-            </p>
-          </div>
+          {!minimal && (
+            <div className=" border p-3 rounded-xs mb-4 flex items-start gap-3 bg-secondary">
+              <p className="text-sm">
+                <span className="font-semibold">Role & Contribution — </span>
+                {project.contribution}
+              </p>
+            </div>
+          )}
           <div className="mb-4">
-            <p className="font-semibold flex items-center gap-2 mb-2">
-              <SquareTerminal size={16} className="text-pink-600" />
-              Tools & Technologies
-            </p>
-            <div className="flex flex-wrap gap-3">
+            {!minimal && (
+              <p className="font-semibold flex items-center gap-2 mb-2">
+                <SquareTerminal size={16} className="text-pink-600" />
+                Tools & Technologies
+              </p>
+            )}
+            <div className={cn("flex flex-wrap", minimal ? "gap-2" : "gap-3")}>
               {project.toolsId.map((toolId) => {
                 const tool = getSkillBySlug(toolId);
                 if (!tool) return null;
@@ -91,7 +107,8 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
                     key={toolId}
                     src={tool.img}
                     className={cn(
-                      "size-8 hover:scale-110 transition-all",
+                      "hover:scale-110 transition-all",
+                      minimal ? "size-5" : "size-8",
                       tool.invertDark && "dark:invert",
                     )}
                     alt={tool.name}
@@ -103,9 +120,13 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
               })}
             </div>
           </div>
-          <div className="flex justify-center sm:justify-end gap-3">
+          <div className="mt-auto flex justify-center sm:justify-end gap-3">
             {project.liveLink && (
-              <Button asChild className="rounded-xs gap-2">
+              <Button
+                asChild
+                size={minimal ? "sm" : "default"}
+                className="rounded-xs gap-2"
+              >
                 <a
                   href={project.liveLink}
                   target="_blank"
@@ -118,6 +139,7 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
             )}
             <Button
               variant="outline"
+              size={minimal ? "sm" : "default"}
               className="rounded-xs gap-2 hover:bg-primary hover:text-primary-foreground transition-colors! duration-300 "
               onClick={() => setOpen(true)}
             >

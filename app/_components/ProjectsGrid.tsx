@@ -121,7 +121,7 @@ const ProjectsGrid = () => {
       {filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredProjects.map((project, index) => (
-            <ProjectCard key={index} project={project} compact />
+            <ProjectCard key={index} project={project} />
           ))}
         </div>
       ) : (

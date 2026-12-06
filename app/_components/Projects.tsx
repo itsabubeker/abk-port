@@ -1,20 +1,21 @@
 "use client";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 import { motion } from "framer-motion";
-import { venasTechnologies } from "@/data/projects/venas-technologies";
-import { timePlatform } from "@/data/projects/time-platform";
-import { aiLeadEnrichmentPipeline } from "@/data/projects/lead-pipeline";
+import { projects } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import { Button } from "@/components/ui/button";
-
-const featuredProjects = [
-  venasTechnologies,
-  timePlatform,
-  aiLeadEnrichmentPipeline,
-];
+import { useIsMobile, useIsTablet } from "@/hooks/use-mobile";
 
 const Projects = () => {
+  const isMobile = useIsMobile();
+  const isTablet = useIsTablet();
+
+  // Desktop: 2 rows x 3 cols, tablet: 2 x 2, mobile: 3 x 1.
+  const visibleCount = isMobile ? 3 : isTablet ? 4 : 6;
+  const featuredProjects = projects.slice(0, visibleCount);
+
   return (
     <section id="experience" className="py-20  bg-secondary  w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-16 items-center">
@@ -30,13 +31,16 @@ const Projects = () => {
           </motion.div>
         </div>
 
-        <div className=" flex flex-col gap-16">
-          {featuredProjects.map((project, index) => (
-            <ProjectCard key={index} project={project} />
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} minimal />
           ))}
         </div>
-        <Button asChild className="rounded-xs">
-          <Link href="/projects">Show More</Link>
+        <Button asChild className="rounded-xs gap-2">
+          <Link href="/projects">
+            All Projects
+            <ArrowRight />
+          </Link>
         </Button>
       </div>
     </section>
