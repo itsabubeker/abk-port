@@ -1,3 +1,4 @@
+"use client";
 import { getSkillBySlug } from "@/data/skills";
 import { Project } from "@/types";
 import { Eye, Link, SquareTerminal, User } from "lucide-react";
@@ -23,9 +24,6 @@ import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
   project: Project;
-  /** Smaller card for the homepage grid: shorter image, clamped
-   * description, smaller tool icons, and no role/contribution block or
-   * "Tools & Technologies" label (both are still shown in the dialog). */
   minimal?: boolean;
 }
 
@@ -54,10 +52,7 @@ const ProjectCard = ({ project, minimal = false }: ProjectCardProps) => {
           />
         </div>
         <div
-          className={cn(
-            "w-full flex-1 flex flex-col",
-            minimal ? "p-4" : "p-6",
-          )}
+          className={cn("w-full flex-1 flex flex-col", minimal ? "p-4" : "p-6")}
         >
           <h3
             className={cn(
