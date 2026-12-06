@@ -48,19 +48,18 @@ const Hero = () => {
               Hi, I&apos;m <span className="text-primary">Abubeker</span>
             </h1>
             <p className="mb-12 text-lg text-muted-foreground md:text-xl text-balance relative max-w-3xl">
-              I'm a Full-stack{" "}
+              Full-stack{" "}
               <Highlighter
                 action="highlight"
                 color="#007acc"
                 animationDuration={1000}
               >
-                <span className="text-white">TypeScript </span>
+                <span className="text-white">TypeScript</span>
               </Highlighter>{" "}
-              developer. I build dashboards, internal tools, and automation
-              pipelines that hold up in production . I like clean code and
-              workflows that don't make people think too hard.
+              developer. I build systems, dashboards, internal tools, and
+              automations that are simple to use, easy to maintain, and shipped
+              on tight deadlines.
             </p>
-
             <div className="flex items-center justify-center whitespace-nowrap gap-4 z-50">
               <Button asChild className="rounded-xs">
                 <Link href="#experience" className="flex items-center">

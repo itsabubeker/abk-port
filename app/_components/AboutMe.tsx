@@ -17,29 +17,30 @@ export default function AboutMe() {
         <div className="relative grid grid-cols-1 md:grid-cols-2 rounded-xs border bg-background overflow-hidden ">
           {/* Bio / "message" side */}
           <div className="relative order-2 md:order-1 flex flex-col justify-center border-t md:border-t-0 border-border p-8 sm:p-10 lg:p-14">
-            <div className="space-y-4 text-secondary-foreground/85 leading-relaxed ">
+            <div className="space-y-4 text-secondary-foreground/85 leading-relaxed">
               <p>
-                I&apos;m a Software Engineer with a{" "}
-                <strong>BSc in Computer Science</strong> and over a year of
-                hands-on experience building things people actually use. Most of
-                my time is spent in the <strong>React</strong>,{" "}
-                <strong>Next.js</strong>, and <strong>TypeScript</strong> world.
+                I&apos;m a software engineer with a{" "}
+                <strong>BSc in Computer Science</strong>, and I work across the{" "}
+                <strong>TypeScript ecosystem</strong>. I&apos;ve been part of
+                large engineering teams and I&apos;ve also taken on small
+                freelance projects on my own.
               </p>
 
               <p>
-                I care about the details other people skip — a layout that holds
-                up at every breakpoint, a Lighthouse score worth bragging about,
-                or{" "}
-                <strong>SEO fundamentals that actually move the needle</strong>.
-                Right now that means building the frontend for a food delivery
-                app and helping clients get found on Google.
+                In that time I&apos;ve built the frontend for a{" "}
+                <strong>delivery and fleet management system</strong>, websites
+                for small and large businesses,{" "}
+                <strong>live SaaS products</strong>, and{" "}
+                <strong>open source tools</strong>. Whatever the project, I
+                focus on layouts that hold up on every screen size, pages that
+                load fast, and <strong>SEO</strong> that helps clients get found
+                on Google.
               </p>
 
               <p>
-                Outside of code, I&apos;m drawn to{" "}
-                <strong>art in a lot of its forms</strong>, and I think that
-                shows up in how I work. Good interfaces should feel considered,
-                not just functional — that&apos;s the standard I hold myself to.
+                I&apos;m drawn to <strong>art in a lot of its forms</strong>,
+                and that carries into my work. I want what I build to look as
+                good as it works.
               </p>
             </div>
           </div>
