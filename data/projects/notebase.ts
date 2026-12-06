@@ -22,7 +22,7 @@ export const notebase: Project = {
 - **better-auth** for authentication shared across the extension and web app
 - **PostgreSQL + Drizzle ORM** for data
 - **TypeScript** throughout`,
-  projectSource: "Personal Project",
+  projectSource: "Independent",
   liveLink: "https://notebase.abubeker.dev",
   status: "live",
   featuredImage: "/assets/projects/notebase-main.png",

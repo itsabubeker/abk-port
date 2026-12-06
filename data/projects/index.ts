@@ -6,14 +6,15 @@ import { doxiverseAiForHealthcare } from "./doxiverse-ai-for-healthcare";
 import { iqraNet } from "./iqra-net";
 import { aiLeadEnrichmentPipeline } from "./lead-pipeline";
 import { notebase } from "./notebase";
+import { cyra } from "./cyra";
 
-// Array order controls display order.
 export const projects: Project[] = [
-  venasTechnologies,
   timePlatform,
-  aiLeadEnrichmentPipeline,
-  notebase,
   astrahOs,
+  notebase,
+  cyra,
+  venasTechnologies,
   doxiverseAiForHealthcare,
+  aiLeadEnrichmentPipeline,
   iqraNet,
 ];
