@@ -67,13 +67,17 @@ export interface Project {
   contribution: string;
   toolsId: string[];
 }
+export type SkillCategory =
+  | "language"
+  | "framework"
+  | "database"
+  | "library"
+  | "platform";
 
-export interface SkillCategory {
-  title: string;
-  skillSlugs: string[];
-}
-export interface Skill {
+export type Skill = {
   slug: string;
   name: string;
   img: string;
-}
+  category: SkillCategory;
+  isMain?: boolean;
+};

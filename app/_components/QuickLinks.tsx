@@ -19,7 +19,7 @@ const QuickLinks = () => {
   return (
     <div className="flex flex-col gap-4 md:max-w-sm max-md:items-center max-md:w-full ">
       <p className=" text-sm text-muted-foreground"> Connect with me</p>
-      <div className=" border-border border rounded-xs p-2 flex justify-between items-center">
+      <div className=" border-border border rounded-xs p-2 flex justify-between items-center bg-background">
         <div className="relative size-10 sm:size-14 rounded-xs border transition-all overflow-hidden hover:scale-110 ">
           <Image
             src={src}
@@ -45,7 +45,7 @@ const QuickLinks = () => {
             href={socialLink.url}
             target="_blank"
             key={index}
-            className="  h-fit w-fit border-border border rounded-xs p-2 overflow-clip"
+            className="  h-fit w-fit border-border border rounded-xs p-2 overflow-clip bg-background"
           >
             <div className="relative rounded-xs overflow-hidden hover:scale-110 transition-all">
               <div className=" w-full h-full flex ">

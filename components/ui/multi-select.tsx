@@ -500,7 +500,7 @@ const MultipleSelector = React.forwardRef<
                     }}
                     onClick={() => handleUnselect(option)}
                   >
-                    <X className="text-muted-foreground hover:text-foreground h-3 w-3" />
+                    <X className="text-white hover:text-foreground h-3 w-3" />
                   </button>
                 </Badge>
               );
@@ -571,7 +571,7 @@ const MultipleSelector = React.forwardRef<
         <div className="relative">
           {open && (
             <CommandList
-              className="bg-popover text-popover-foreground animate-in absolute top-1 z-10 w-full rounded-md border shadow-md outline-none"
+              className="bg-popover text-popover-foreground animate-in absolute top-1 z-10 w-full rounded-xs border shadow-md outline-none"
               onMouseLeave={() => {
                 setOnScrollbar(false);
               }}

@@ -32,7 +32,7 @@ const jsonLd = {
 
 const Projects = () => {
   return (
-    <section id="projects" className="py-20 bg-secondary w-full">
+    <section id="experience" className="py-20 bg-background w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

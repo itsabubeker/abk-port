@@ -36,7 +36,7 @@ const ProjectCard = ({ project, minimal = false }: ProjectCardProps) => {
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className="h-full flex flex-col border rounded-xs overflow-hidden bg-background"
+        className="h-full flex flex-col border rounded-xs overflow-hidden bg-background dark:bg-card"
       >
         <div
           className={cn(
@@ -104,7 +104,6 @@ const ProjectCard = ({ project, minimal = false }: ProjectCardProps) => {
                     className={cn(
                       "hover:scale-110 transition-all",
                       minimal ? "size-5" : "size-8",
-                      tool.invertDark && "dark:invert",
                     )}
                     alt={tool.name}
                     title={tool.name}
@@ -194,10 +193,7 @@ const ProjectCard = ({ project, minimal = false }: ProjectCardProps) => {
                     <Image
                       key={toolId}
                       src={tool.img}
-                      className={cn(
-                        "size-8 hover:scale-110 transition-all",
-                        tool.invertDark && "dark:invert",
-                      )}
+                      className={cn("size-8 hover:scale-110 transition-all")}
                       alt={tool.name}
                       title={tool.name}
                       width={32}

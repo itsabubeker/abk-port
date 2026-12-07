@@ -1,8 +1,7 @@
-import Link from "next/link";
-import { Mail, Phone } from "lucide-react";
-import MaxWidthWrapper from "./MaxWidthWrapper";
-import { SITE } from "@/lib/site";
 import { SOCIAL_LINKS } from "@/data/socialLinks";
+import { SITE } from "@/lib/site";
+import { Mail, Phone } from "lucide-react";
+import Link from "next/link";
 
 const Footer = () => {
   const phones = [SITE.author.phone, SITE.author.phoneAlt].filter(Boolean);
@@ -69,17 +68,18 @@ const Footer = () => {
               >
                 About
               </Link>
-              <Link
-                className="text-foreground hover:text-primary transition-colors"
-                href="/#skills"
-              >
-                Skills
-              </Link>
+
               <Link
                 className="text-foreground hover:text-primary transition-colors"
                 href="/#experience"
               >
                 Experience
+              </Link>
+              <Link
+                className="text-foreground hover:text-primary transition-colors"
+                href="/projects"
+              >
+                Projects
               </Link>
               <Link
                 className="text-foreground hover:text-primary transition-colors"

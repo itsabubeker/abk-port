@@ -82,7 +82,7 @@ export const Navbar: React.FC = () => {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="text-sm font-medium text-muted-foreground transition-colors"
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
                 >
                   {item.label}
                 </Link>
@@ -103,7 +103,7 @@ export const Navbar: React.FC = () => {
             <AnimatedThemeToggler />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-800 focus:outline-none"
+              className="p-2 rounded-xs  focus:outline-none hover:bg-secondary "
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -126,7 +126,7 @@ export const Navbar: React.FC = () => {
                   key={item.label}
                   href={item.href}
                   onClick={(e) => scrollToSection(e, item.href)}
-                  className="block px-3 py-2 rounded-md text-base font-medium text-muted-foreground hover:bg-slate-800"
+                  className="block px-3 py-2 rounded-xs text-base font-medium text-muted-foreground hover:bg-accent"
                 >
                   {item.label}
                 </Link>

@@ -4,7 +4,12 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { projects } from "@/data/projects";
-import { SkillCategories, getSkillBySlug } from "@/data/skills";
+import {
+  skills,
+  skillCategoryOrder,
+  skillCategoryLabels,
+  getSkillBySlug,
+} from "@/data/skills";
 import { Input } from "@/components/ui/input";
 import MultipleSelector, { Option } from "@/components/ui/multi-select";
 import ProjectCard from "./ProjectCard";
@@ -12,11 +17,17 @@ import ProjectCard from "./ProjectCard";
 const TOOLS_PARAM = "tools";
 const QUERY_PARAM = "q";
 
-const toolOptions: Option[] = Array.from(
-  new Set(SkillCategories.flatMap((category) => category.skillSlugs)),
-)
-  .map((slug) => ({ value: slug, label: getSkillBySlug(slug)?.name ?? slug }))
-  .sort((a, b) => a.label.localeCompare(b.label));
+const toolOptions: Option[] = [...skills]
+  .sort(
+    (a, b) =>
+      skillCategoryOrder.indexOf(a.category) -
+      skillCategoryOrder.indexOf(b.category),
+  )
+  .map((skill) => ({
+    value: skill.slug,
+    label: skill.name,
+    group: skillCategoryLabels[skill.category],
+  }));
 
 const ProjectsGrid = () => {
   const router = useRouter();
@@ -92,7 +103,7 @@ const ProjectsGrid = () => {
             value={query}
             onChange={(e) => updateParams({ [QUERY_PARAM]: e.target.value })}
             placeholder="Search projects by name, tech, or description..."
-            className="rounded-xs pl-9"
+            className="rounded-xs pl-9 bg-background dark:bg-card"
           />
         </div>
 
@@ -100,6 +111,7 @@ const ProjectsGrid = () => {
           <MultipleSelector
             value={selectedOptions}
             options={toolOptions}
+            groupBy="group"
             onChange={(options) =>
               updateParams({
                 [TOOLS_PARAM]: options.map((option) => option.value).join(","),
@@ -107,7 +119,7 @@ const ProjectsGrid = () => {
             }
             placeholder="Filter by skills/tools..."
             hidePlaceholderWhenSelected
-            className="rounded-xs"
+            className="rounded-xs bg-card"
             badgeClassName="rounded-xs"
             emptyIndicator={
               <p className="text-center text-sm text-muted-foreground">
